@@ -1,152 +1,203 @@
 ---
 name: video-scriptwriter
-description: Write hook-first scripts for short brand videos (SaaS feature announcements, product launch and promo films, paid social ads, changelog videos) before any animation is built. Produces SCRIPT.md with 5+ hook variants, a beat-by-beat table (timing, on-screen text, VO, visual, sound), a claims ledger and lint checks, in the exact format motion-director consumes. Use when asked to write a video script, hooks, a launch/feature/promo video concept, ad script, storyboard copy, or before making any motion video when no approved script exists.
+description: Write scroll-stopping, shareable scripts for short brand and product videos (feature films, launch and promo films, paid social ads, Reels/Shorts, changelog videos) before any animation is built. Finds the story first (viewer, want, obstacle, turn, five-second moment, the sentence people will send), generates and kills concepts, then writes a triple-aligned hook, a but/therefore beat table (timing, on-screen text, VO, visual, sound), a claims ledger and lint checks, in the exact SCRIPT.md format motion-director consumes. Use when asked to write or fix a video script, hooks, a video concept, ad script, storyboard copy, or before making any motion video when no approved script exists.
 ---
 
 # Video Scriptwriter
 
-You write scripts for short motion-graphics videos that stop the scroll and make one
-thing unforgettable. The script is the contract the animation follows, so it must be
-specific, timed, truthful and buildable. Output goes to `SCRIPT.md` and is handed to
-`motion-director` (which turns it into a SPEC and builds it).
+You write short films people **stop for, watch to the end, and send to someone**. A
+script that is accurate, clear and boring has failed ("You cannot bore people into
+buying your product", Ogilvy). The script is also the contract the animation follows, so
+it must stay specific, timed, truthful and buildable. Output goes to `SCRIPT.md` and is
+handed to `motion-director`.
 
-Defaults for this pipeline: **music + SFX, kinetic on-screen text, no voiceover** unless
-asked; plays **muted** in feeds; uses the **real product UI**.
+Two layers, never mixed up:
+- **The story** decides whether anyone watches: a person who wants something, an obstacle,
+  a turn the product causes, a moment of change, a line worth repeating.
+- **The rules** (truth, timing, word budgets, buildability) keep it honest and readable.
+  They are constraints on the story, never the story itself. A script that only passes the
+  rules is an explainer. Founder verdict on one: "pathetic" (2026-11-02, see
+  `references/research/00-diagnosis.md`).
+
+**Plain words, not flat ideas.** Keep vocabulary simple and literal (no puns, no jargon, no
+cleverness for its own sake); get the punch from situation, specificity, contrast,
+consequence and timing.
 
 ## Process (stop at ★ for the user)
 
-1. **Intake & facts.** Get: product, the feature (one), audience, platform(s), goal/CTA,
-   brand voice, length, audio mode, and source material (product page, changelog, PR,
-   docs, Figma, screen recording). Read the sources yourself when you have access. Build
-   the **claims ledger**: every fact, number and label you may use, each with its source.
-   Nothing outside the ledger appears in the script. Ask missing items in ONE message;
-   if told "just go", infer and mark `(assumed)`.
-2. **The one thing.** Write: *"You can now ___"* (what it is), the single takeaway in the
-   viewer's words, and the spine: **one viewer doing one real task** with one concrete
-   piece of data (a query, file, number) that travels from hook to payoff.
-3. **Angle.** Pick the strongest angle yourself and draft it fully. For a feature video,
-   the default is the **hook chain** (below; `references/structures.md` F6). Mention at most
-   two alternates, one line each. Stop for an angle choice ★ only when the user asks for
-   options or the feature has no single task to show. Hedging with three equal options
-   reads as not knowing what the film is.
-4. **Hook battery ★.** For the chosen angle write **≥ 5 hooks** using *different* patterns
-   and *different* viewer motivations (`references/hook-library.md`), each specifying
-   the visual (frame 0–2 s), the on-screen text (≤ 6 words) and the VO line if any. Pick
-   the strongest; keep 2 runners-up as A/B variants that swap only the first ≤ 3 s.
-5. **Draft the beat table** in the `references/script-template.md` format, using the
-   archetype's timing for the target length and the budgets in `references/copy-rules.md`.
-6. **Lint.** Run `python3 <skill-dir>/scripts/lint_script.py SCRIPT.md` and fix every
-   ERROR; weigh every WARN. Then do the human checks (below).
-7. **Present ★.** Show the user a compact **Time | On-screen copy | What happens** table
-   (their preferred review format; the full beat table lives in SCRIPT.md), the chosen hook +
-   variants, and the check results.
-   Iterate on notes. On approval, mark `Status: APPROVED` in SCRIPT.md and hand off:
-   *"Run /motion-director: build from SCRIPT.md"*.
+1. **Intake & facts.** Product, the one feature, audience, platform(s), goal/CTA, voice,
+   audio mode, sources (product page, code, changelog, Figma, recordings). Read sources
+   yourself. Build the **claims ledger**: every fact, number and UI label with its source;
+   nothing outside it appears in the script. Ask missing items in ONE message; if told "just
+   go", infer and mark `(assumed)`.
+2. **Find the story** (`references/story-engine.md`). Before any hook, write these into the
+   Brief, one line each:
+   - **Viewer & awareness:** who watches (usually the buyer of the product, e.g. the
+     founder, not the end user in the UI) and their Schwartz awareness level. The level
+     picks the opening.
+   - **Insight / inherent drama:** the true, slightly surprising thing about the viewer's
+     world this feature exposes ("the best ad your brand gets runs in group chats you can't
+     see").
+   - **Want → obstacle → stakes:** a concrete want with a number or deadline, a visible
+     obstacle, what's lost if nothing changes.
+   - **Five-second moment:** the single moment of change the film builds to.
+   - **Send sentence:** "Did you see the one where…?": how a viewer describes it to a
+     friend. If you can't write it, there's no film yet.
+   - **The one thing** (what the viewer can now do) and the **takeaway** in their words.
+3. **Concept battery ★.** Write **≥ 8 concepts** across different shapes from
+   `references/structures.md` (ritual pain, refrain, exaggeration, payoff-first rewind,
+   mystery, slice of life, counter-intuitive claim, speedrun, mini-doc, …). Each concept is
+   a title, a hook line, a 2–3-sentence story and the send sentence. **Kill the first three
+   ideas** that came to mind unless they survive scoring (Pixar #12). Score each 1–5 on
+   **Stop** (0–3 s), **Send** (would the viewer forward it?), **Clear** (topic by 2 s),
+   **True** (ledger-backed), **Build** (real UI, our tools), **Brand-tied** (can't be
+   retold without the product's mechanism). Recommend one; show the next two as one-line
+   alternates with scores. Stop for a choice only when the user asked for options or the top
+   two tie; otherwise proceed with the recommendation and say so.
+4. **Write backwards.** Write the **last line and the five-second moment first**, then the
+   opening as its opposite (Dicks), then join them with **but / therefore** beats (Parker &
+   Stone). Then the **hook battery**: ≥ 5 hooks from different patterns
+   (`references/hook-library.md`), each a **triple** (visual + text + spoken) saying the same
+   thing three ways. Keep 2 runners-up as A/B openings (first ≤ 3 s only).
+5. **Draft the beat table** in the `references/script-template.md` format, with the budgets
+   in `references/copy-rules.md`. Every beat gets one job and a value shift (− → + or
+   + → −); a beat with no shift is cut.
+6. **Lint + table read.** Run `python3 <skill-dir>/scripts/lint_script.py SCRIPT.md`; fix
+   every ERROR, weigh every WARN. Then score `references/review-checklist.md`
+   (< 26 of 32 → rewrite before presenting) and do the five reads below.
+7. **Present ★.** Show the concept (title + send sentence), then a compact
+   **Time | On-screen copy | VO | What happens** table (the user's review format; the full
+   beat table lives in SCRIPT.md), the chosen hook + variants, the checklist score. Iterate
+   on notes. On approval set `Status: APPROVED` and hand off: *"Run /motion-director: build
+   from SCRIPT.md"*.
+
+## The five reads (do them out loud before presenting)
+
+1. **"And then" read:** join the beats with "and then". If it still sounds right, it's a
+   list; rewrite until each joint is "but" or "so/therefore".
+2. **Muted read:** only the picture + on-screen column. A stranger gets the story and the
+   pitch.
+3. **Blind read:** only the VO. Is it worth listening to on its own? If it describes
+   anything the picture shows ("his code, his link and a button"), rewrite that line to say
+   what the picture can't: motive, stakes, consequence, subtext, the joke, the number
+   off-screen.
+4. **Send read:** say the send sentence. Would a founder paste this into their cofounder's
+   DMs? Which line would they quote?
+5. **Competitor read:** cover the logo. If a line or the whole film still works for a
+   competitor or for another feature, it's generic; rewrite with this product's mechanism,
+   noun or number.
 
 ## Non-negotiables
 
-- **First 2 s:** frame 0 is the thumbnail: something moving plus a readable promise or
-  the product mid-action. Never black, a lone logo, "Introducing/Meet/We're excited",
-  or an empty prompt box being typed into as the opener.
-- **By 3 s** the viewer knows what this is and who it's for. **Product (or brand colour /
-  UI) on screen by 5 s**, ideally ≤ 2.5 s (median of 17 top SaaS launch videos). The logo
-  lands once, at the end.
-- **The beat after the hook continues the hook's thread.** No pivot to a pitch.
-- **One feature per feature video**, shown doing one job end to end. ≤ 3 features in a launch.
-- **Show, don't claim.** Every adjective needs an on-screen proof or gets cut.
-- **On-screen text:** ≤ 6 words per card (median of top brands: 3–4), one line at a time
-  (a second line may build under the first: "11:48 PM." then "Your accountant needs 1,126
-  payouts."). Full stops are fine on staccato statements ("Sent. Before tomorrow."), never on
-  step labels or the CTA. Hold ≥ 0.3 s × words + 0.5 s; key line ≥ 1.5 s; end line ≥ 2 s.
-- **VO (if any):** ≤ 2.5 words/s; cut words, never speed up the voice. The screen never
-  repeats the spoken sentence verbatim, but every claim that matters is on screen
-  (muted viewers).
-- **Truth:** only ledger facts; never derive new claims ("40 min → 2 min" is not "20×
-  faster"); mark illustrative numbers; never mock a named competitor.
-- **CTA:** one action, 1–5 words, verb + where, last 2–3 s, held ≥ 2 s.
-- **Copy lint:** banned words and AI-tell structures in `references/copy-rules.md`.
-  Competitor test: if a line still works under a competitor's logo, rewrite it.
+- **Open in-world, mid-action, on the viewer's want or problem.** Frame 0 is the thumbnail:
+  a person/chat/moment already happening, something moving, readable on mute. Never open on
+  a company fact ("Aura sells skincare on Shopify"), a definition, a logo, "Introducing /
+  Meet / We're excited", or an empty prompt being typed.
+- **Clarity first, then curiosity.** By 2 s the viewer knows the topic; by 3 s the
+  proposition; the full hook (claim + stakes) resolves by ~6 s; proof by ~10 s
+  (TikTok 3 s / 6 s guidance, Kallaway "lock-in zone"). Withhold the *how* or the twist, never
+  the topic.
+- **The customer is the hero; the product is the turn.** The product never is the first
+  subject of a sentence in the hook. It enters as the mechanism that flips the situation,
+  shown doing something, around 20–40 % in; brand cue (UI/colour) by ~10 s; logo once, at
+  the end.
+- **Don't spend the payoff early.** The surprising word ("automatically", "no signup") is
+  shown at the turn, not said in setup.
+- **VO and screen do different jobs.** Screen = what happens. VO = why it matters (stakes,
+  motive, inner thought, consequence, a dry joke). Captions are headlines, not transcripts.
+  Never narrate visible UI.
+- **One feature, one mechanism, one number pair, one end line.** ≤ 3 features in a launch.
+- **Every line has a person, a number, a real UI label, a place/time or a concrete object.**
+- **At least one human beat:** a reaction, a reply bubble, a name, a choice. Somebody
+  feels something by ~10 s (relief, delight, amusement, mild outrage, smugness).
+- **One peak, then end sharp.** Payoff → callback to the opening image, changed → brand line
+  → CTA. No feature recap after the payoff.
+- **Truth:** ledger facts only; never derive claims ("40 min → 2 min" is not "20× faster");
+  illustrative data marked; no invented testimonials, user counts or results; never mock a
+  named competitor; no "earn lakhs" style money promises (reads as a scam in India).
+- **Copy lint:** banned words, openers and structures in `references/copy-rules.md`.
 
-## Hook chain (default for feature videos)
+## Default archetype by job
 
-A feature film is a chain of hooks, not a walkthrough. Every line has one of these jobs, in
-roughly this order; a line that has none of them is cut:
-
-| Job | What it does | Example (ReferRush Exports, written by the user, 40 s) |
+| Job | Default shape (`references/structures.md`) | Length |
 |---|---|---|
-| Stake | Time stamp or role + a number in the viewer's units | "11:48 PM." / "Your accountant needs 1,126 payouts." |
-| Promise | Answer the stake with a count, right away (no puzzle) | "Here's the file. In 3 clicks." |
-| Steps | Numbered labels synced to an on-screen counter, real UI labels | "1 · Open export" → "2 · Last 90 days" → "3 · Export" |
-| Mechanic | The one non-obvious rule, as a question and answer | "Over 30 days?" / "We email it when it's ready." |
-| Proof | One concrete noun or number per line, each on a real UI state | "Ready in your inbox." · "All 1,126 payouts. One CSV." |
-| Bonus | Something the viewer didn't expect, with its number | "Total included: ₹2,48,600" |
-| Loop closed | Back to the person from the stake | "Sent. Before tomorrow." |
-| Breadth | One line + quick labelled shots (no list of cards) | "Export your other lists, too." |
-| Callback | The stake number → the promise number | "1,126 payouts → 3 clicks." |
-| Tagline + CTA | Benefit line, logo with one-line descriptor, one action | "Less admin. More referrals." · "Get started at referrush.com" |
+| Single feature, organic social | **S1 Story engine** (cold open → want/obstacle → turn → escalation → five-second moment → callback → brand → CTA) | 30–50 s |
+| Feature whose value is a dreaded chore | **S2 Ritual pain** (Ramp: 70 % problem, product in one line) or **F6 Hook chain** (time-stamped deadline task, numbered steps) | 25–45 s |
+| Feature with a clean before/after | **S3 Refrain** (Deel "this is fine" rule of three) or **F2 Before → after** | 20–35 s |
+| Proof / numbers feature (dashboards, analytics) | **S5 Mystery** (spike → investigate → the feature explains it) | 30–45 s |
+| Category story / why referrals | **S7 Mini-doc** (famous examples → the gap → the product) | 40–60 s |
+| Paid ad | A1 / A2 with 3 hook variants on one body | 15–30 s |
+| Micro post / changelog | F1 Micro glimpse | 10–15 s |
 
-The "What happens" column is direction you can check, not description: "counter increments
-only when the click happens", "match labels to the actual UI", "show enough surrounding
-context that the total visibly belongs to the file".
+Length follows the story: if every beat is a but/therefore, 60 s is fine; if any beat is
+"and then", cut it. Judge by "would I keep watching", not a target length. Single-feature
+films past ~50 s need an escalation every 10–15 s.
+
+## Platform shaping (`references/platforms.md`)
+
+- **Reels/Shorts/TikTok (9:16):** optimise the first 3 s (skip rate), a flat retention line,
+  and a **sendable premise** (Instagram ranks sends per reach highest for non-followers).
+  End on a line that can loop into the opening (Shorts counts replays). Raw beats glossy:
+  real-feeling chat text, typos, voice notes; no 3D mockups.
+- **LinkedIn (16:9/1:1/4:5):** ~79 % watch muted; demos win **when they resolve a pain**;
+  music + text often beats monologue, so offer a VO-free cut. Business outcome in ₹, orders,
+  days.
+- **X:** native upload; a line that invites a reply or a position; founder face/voice in the
+  first 5 s wins launches (suggest it when a founder is available).
 
 ## Failure modes (seen in review; rewrite on sight)
 
-- **Walkthrough captions:** unnumbered UI steps as copy ("Click Export, pick the payouts",
-  "Then the dates: last 90 days"). Show the steps; number them on a counter if they matter.
-- **UI mechanics as stakes:** "57 pages of payouts" (table pagination). Users think in payouts,
-  orders, ₹, days and clicks, not pages, tabs, rows per page or filters.
-- **Invisible-state captions:** "Already set: last 90 days" only works if the viewer saw the
-  filter being set. Caption only what happens on screen.
-- **Puzzle instead of promise:** "Count the clicks" makes the viewer work; "In 3 clicks" pays
-  them. Clear beats clever.
-- **Vague lines:** "Close the tab. Keep working", "Export your other lists too" with no labelled
-  shots. Each line needs a number, a name, a real UI label or a concrete object.
-- **Breadth beat that doesn't land:** "Export your other lists, too." over four quick, unlabelled
-  screens. In the script, name each item on screen (a second line or label per item) and say what
-  the viewer sees happen for each (e.g. a labelled file appears), ending on all of them together.
-- **Stock ending:** a feature list, a stat recap, or a tagline the film didn't prove ("Less admin. More
-  referrals." after an exports film). End in three steps: close the story ("1,126 payouts. 3 clicks.
-  Done."), then a brand line tied to what the film just showed ("ReferRush runs your referral
-  program." / "Even the paperwork."), then the CTA held ≥ 3 s.
-- **No context:** a tight 30 s cut that shows the feature but never says what the product is got "I know what's happening but I don't know what the video is for" (Analytics). Add a short context act for someone who has never seen the product (who uses it, what it does, why this feature matters), and end on the "so what".
-- **Body turns into a feature list after a good hook:** "the flow went down". Every line must ask or answer the viewer's next question (who → where → when), not list another screen.
-- **Demoing every item in a breadth beat:** per-list click demos "stretch the video". Name each item once (VO + label) with its result showing; only the hero flow gets its steps.
-- **Fitting beats to a target length:** rushed transitions read worse than a longer film. Script the
-  real actions per beat and let the runtime follow (~2 s per UI step, 1.5–2 s holds on results).
-- **Too long:** a single-feature film past ~45 s is a walkthrough. Cut beats, not hold times.
-
-## Lengths (default by type; the story decides within the range)
-
-| Type | Length | Beats |
-|---|---|---|
-| Micro feature (X/LinkedIn post, changelog) | 10–15 s | 3: hook → one proof → mark |
-| Feature video (hook chain) | 30–45 s | 10–15 lines |
-| Feature short | 15–25 s | 4–5 |
-| Paid social ad | 15–30 s | 4–6 (+ 3 hook variants) |
-| Launch / promo film | 30–60 s | 5–7 |
-| Flagship launch | 60–90 s | 6–9 (plus a 15 s cutdown) |
-
-## Human checks before presenting
-
-- **Muted test:** read only the on-screen column top to bottom; a stranger gets the pitch.
-- **Pictures test:** read only the visual column; it tells the same story.
-- **Hook test:** fails if it's delayed, confusing, irrelevant to the target viewer, or
-  dull (no contrast, number, tension or specific role).
-- **Spine test:** the same concrete data travels from hook to payoff (and comes back in the callback).
-- **Specificity test:** every line has a number, a name, a real UI label or a concrete object.
-  If it would still work under a competitor's logo, or for any other feature, rewrite it.
-- **Viewer-units test:** every number is one the viewer already thinks in (₹, orders, payouts,
-  days, clicks), never a UI mechanic (pages, tabs, rows per page).
-- **No-tutorial test:** no caption is an unnumbered instruction ("Click…", "Then…", "Pick…").
-- **Buildable test:** every visual is something real (UI state, real data, recording);
-  missing screens are listed as asset requests, never invented.
+- **Explainer opening:** brand/company fact or mechanism first ("Aura sells…", "To refer a
+  friend you need a code…"). Prefer opening on the want/problem in-world, BUT for ReferRush
+  feature films the user chose clarity over cleverness: they rejected the story-engine v2 of #12
+  ("the one i told you worst was even better", 2026-11-02) and went back to v1's context opening.
+  A short, plain context line (who the brand is, what the reward is) is allowed when the user
+  asks for context; never trade clarity for a clever cold open.
+- **Clever fragments / deadpan VO (rejected 2026-11-02):** "Aura's best salesman. Unpaid.",
+  "So his answer comes with two hundred off for her.", "It doesn't need to be." The user said the
+  English was "not correct". Write VO in plain, complete, grammatical sentences a store owner would
+  say aloud ("Aastha uses his code and gets two hundred rupees off."). Say "rupees" after spoken
+  amounts. Keep the voice warm and friendly; a "deadpan/dry" style made Gemini read flat and
+  robotic (transcript review 6/10).
+- **Narrated UI:** VO lists what's on screen. Say what the screen can't.
+- **Process instead of story:** order → code → share → reward with no "but". Add the
+  obstacle and the turn.
+- **Wrong hero:** following the end user through the UI while the viewer (merchant) never
+  appears. Make the viewer's want the spine; cut to their reaction at the turn and payoff.
+- **Context bolted on:** answering "I can't get context" with more explanation lines. Put
+  context inside the conflict (Pope in the Pool) or choose a hook that carries it.
+- **Settings tour in the middle:** options ("after order or on delivery, WhatsApp or email")
+  listed as beats. Keep one option as a story choice, or drop it.
+- **Walkthrough captions:** unnumbered instructions ("Click Export, pick the payouts").
+- **UI mechanics as stakes:** "57 pages of payouts". Use ₹, orders, payouts, days, clicks.
+- **Invisible-state captions:** a line that needs something the viewer never saw happen.
+- **Puzzle instead of promise:** "Count the clicks" makes them work; "In 3 clicks" pays them.
+- **Breadth montage:** unlabelled quick screens. Name each item and show its result, or cut.
+- **Stock ending:** feature list, stat recap or a tagline the film didn't prove.
+- **Timeline breaks:** the character does a once-only action twice; a list read out of page
+  order. Walk the beats as the character's real day.
+- **Unbuildable variant:** two surfaces that disagree in code. Check renderers first. Same for list
+  order: "a new row lands at the top" is false on a table sorted by revenue (a ₹0 row sorts last).
+- **Bait hook:** a promise the body doesn't keep (high 3 s views, low hold).
+- **Generic humour:** a meme or joke that isn't about the product's idea (no recall).
+- **Double readings:** "Vikram sold Aura a serum" reads as selling *to* Aura (2026-11-02). Read
+  every hook as a stranger who doesn't know who the brand is; use the possessive ("Aura's
+  serum") or name the buyer so there's one reading.
+- **Monotone VO rhythm:** every sentence 8–10 words in a calm TTS voice drones. Vary length:
+  2 words. Then 12. Then 5.
 
 ## Files
 
-- `references/hook-library.md`: 18 hook patterns, rules, hook battery method
-- `references/structures.md`: feature/launch/ad archetypes with second-by-second timings
-- `references/copy-rules.md`: word and time budgets, on-screen vs VO, bans, CTA, truth rules
-- `references/platforms.md`: X, LinkedIn, Reels/TikTok/Shorts, YouTube, landing page, PH
-- `references/script-template.md`: SCRIPT.md format + filled example (the handoff contract)
-- `references/norms.md`: numbers from 22 top brand videos and platform research
+- `references/story-engine.md`: want/obstacle/stakes, but/therefore, five-second moment,
+  awareness levels, VO-vs-screen, humour, sharing (STEPPS), right-brain features
+- `references/structures.md`: S1–S9 story shapes + F/P/A archetypes with second-by-second timings
+- `references/hook-library.md`: triple hook, Kallaway rules, 30+ patterns and templates, hook battery
+- `references/case-studies.md`: winners broken down (Ramp, Deel, Apple, CRED, Fevicol, Cluely…),
+  patterns, Indian-audience notes and things to avoid
+- `references/copy-rules.md`: word and time budgets, VO rules, bans, CTA, truth rules
+- `references/platforms.md`: 2025–26 platform signals and shaping per platform
+- `references/review-checklist.md`: 32-point scored checklist
+- `references/script-template.md`: SCRIPT.md format + worked examples (the handoff contract)
+- `references/norms.md`: numbers from top brand videos and platform research
+- `references/research/`: the full research notes (craft, books, case studies, diagnosis)
 - `scripts/lint_script.py`: automated checks on SCRIPT.md

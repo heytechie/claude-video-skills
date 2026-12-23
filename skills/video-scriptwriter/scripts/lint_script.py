@@ -25,6 +25,15 @@ TUTORIAL_START = re.compile(r"^(click|tap|pick|select|choose|go to|open|then|pre
 STEP_LABEL = re.compile(r"^\d+\s*[·.):]")
 UI_MECHANICS = re.compile(r"\b(pages?|pagination|tabs?|dropdowns?|toggles?|rows per page)\b", re.I)
 INVISIBLE_STATE = re.compile(r"^already (set|selected|filled|picked)\b", re.I)
+# Lessons from review (2026-11-02): a literal, context-first, narrated script was called
+# "pathetic". Story checks: company-fact openers, narrated UI, "and then" joints, missing story
+# fields in the Brief, no concept battery.
+FACT_OPENER = re.compile(r"^(\w+(?:'s)?\s+(sells|is an?|helps|makes|lets|gives|offers|provides)\b|to\s+\w+.{0,40}\byou need\b)", re.I)
+STOP = set("""the a an and or but so of to in on at for with from by is are was were be been it its
+this that these those his her their your you he she they we our my me him them as into onto than
+then just now one all any every each has have had not no yes up out off over very also too only
+there here what which who when where why how get gets got""".split())
+STORY_FIELDS = ["Awareness", "Insight", "Want / obstacle / stakes", "Five-second moment", "Send sentence"]
 
 errors, warns = [], []
 
@@ -82,6 +91,21 @@ def lint_copy(label, text):
         warn(f"{label}: possible 'Not X. Y.' structure: {text!r}")
 
 
+def content_words(s):
+    return {w for w in re.findall(r"[a-z₹0-9][a-z₹0-9']{2,}", s.lower()) if w not in STOP}
+
+
+def narration_check(tag, vo, visual):
+    v = content_words(vo)
+    if len(v) < 3:
+        return
+    seen = content_words(visual)
+    hit = {w for w in v if w in seen or (w.endswith("s") and w[:-1] in seen)}
+    if len(hit) / len(v) >= 0.6:
+        warn(f"{tag}: VO may narrate the picture ({len(hit)}/{len(v)} words also in Visual: {sorted(hit)}). "
+             "Say what the screen can't: stakes, motive, consequence, subtext")
+
+
 def section(text, name):
     m = re.search(rf"^##\s+{name}\s*$(.*?)(?=^##\s|\Z)", text, re.M | re.S | re.I)
     return m.group(1) if m else None
@@ -105,6 +129,18 @@ def main(path):
         warn(f"First product shot at {fps_}s (top-brand median is 2.5s)")
     if not header(text, "Archetype"):
         warn("Header 'Archetype' missing")
+    for f in STORY_FIELDS:
+        if not header(text, re.escape(f)):
+            warn(f"Brief field '{f}:' missing: find the story before the beats (references/story-engine.md)")
+    concepts = section(text, "Concepts")
+    if concepts is None:
+        warn("Section '## Concepts' missing: generate ≥ 8 concepts, score them, kill the obvious ones")
+    else:
+        n = len([l for l in concepts.splitlines() if re.match(r"^\|\s*\d", l.strip())])
+        if n < 3:
+            warn(f"Only {n} concept rows; keep the chosen one + ≥ 2 alternates with scores")
+    m = re.search(r"^#\s*SCRIPT:\s*(\S+)", text, re.M)
+    product = m.group(1).lower() if m else None
 
     hooks = section(text, "Hooks")
     if hooks is None:
@@ -160,10 +196,29 @@ def main(path):
         parsed.append((beat, s, e))
 
         cs = cards(onscreen)
+        vo_text = vo.strip('"“”')
         if cs and not first_text_checked:
             first_text_checked = True
             if cs[0].lower().startswith(BANNED_OPENERS):
                 err(f"{tag}: first on-screen line opens with a banned opener: {cs[0]!r}")
+        if len(parsed) == 1:
+            first_vo = re.split(r"(?<=[.!?])\s+", vo_text)[0] if vo_text else ""
+            for t in dict.fromkeys(([first_vo] if first_vo else []) + cs[:1]):
+                if FACT_OPENER.search(t.strip()):
+                    warn(f"{tag}: hook opens on a company fact or precondition: {t!r}. Prefer in-world on the want/problem, unless the user asked for context (clarity first)")
+                if product and re.search(rf"\b{re.escape(product)}\b", t.lower()):
+                    warn(f"{tag}: product name in the hook line {t!r}: the customer is the hero; the product is the turn")
+            if first_vo and words(first_vo) > 10:
+                warn(f"{tag}: first VO sentence is {words(first_vo)} words; aim 3–8 so it makes the next line necessary")
+        # Short VO lines (end line, CTA) may echo the screen on purpose.
+        if vo_text and words(vo_text) > 6:
+            narration_check(tag, vo_text, visual)
+            if re.match(r"^(and then|then)\b", vo_text, re.I):
+                warn(f"{tag}: VO joins with 'and then': use but / so / therefore, or cut the beat")
+            for card in cs:
+                cn = re.sub(r"[^a-z0-9₹ ]", "", card.lower()).strip()
+                if words(card) >= 4 and cn and cn in re.sub(r"[^a-z0-9₹ ]", "", vo_text.lower()):
+                    warn(f"{tag}: caption {card!r} repeats the VO verbatim; make it a headline, not a transcript")
         per_card = dur / len(cs) if cs else dur
         if s < 4.0:
             early_text.extend(cs)
@@ -194,8 +249,8 @@ def main(path):
         if total and total <= 30 and dur > 6 and beat != "proof":
             warn(f"{tag}: {dur:.1f}s is long for a short film; change something every 1.5–3s")
 
-    if early_text and not any(re.search(r"\d", t) for t in early_text):
-        warn("No number in the first 4 s of on-screen copy: a stake lands harder with a concrete number or time ('11:48 PM.', '1,126 payouts')")
+    if early_text and not any(re.search(r"\d|₹|\s[A-Z][a-z]+|^[A-Z][a-z]+'s\b", t) for t in early_text):
+        warn("First 4 s of on-screen copy have no number, name, time or place: hooks land on specifics")
     if parsed:
         if parsed[0][0] != "hook":
             err("First beat must be 'hook'")

@@ -22,14 +22,24 @@
 - Numbers as numerals; units explicit; before→after with an arrow ("3 h → 1 click").
 - One accent colour reserved for the payoff word/number.
 
-## VO (only when asked)
-- Written for the ear: short sentences, contractions, no lists of features.
-- Complements the screen; never reads the card verbatim. Every claim that matters is also on screen.
+## Plain, not flat
+Plain words (no puns, jargon or cleverness for its own sake) are the house style. Flat ideas are
+not: the punch comes from a person who wants something, a specific number, a contrast, a
+consequence, a reply bubble, a dry understatement. "Clear beats clever" means don't make the
+viewer decode; it never means "say only what's on screen".
+
+## VO
+- Written for the ear: short sentences, contractions, varied lengths (2 words, then 12, then 5).
+- **Says what the picture can't:** stakes, motive, inner thought, consequence, a time jump, a
+  dry joke, the number off-screen. Never lists visible UI ("his code, his link and a button").
+- First line 3–8 words, and it makes the second line necessary.
+- Never reads the caption verbatim; every claim that matters is also on screen (muted viewers).
+- Deadpan suits a calm AI voice: the voice understates, the picture exaggerates.
 - One audio focus at a time: duck music under VO.
 
 ## Banned (rewrite on sight)
 **Words:** seamless, powerful, intuitive, robust, cutting-edge, next-level, revolutionary/revolutionize, game-changer/game-changing, supercharge, unlock, effortless, elevate, empower, leverage, transform (as a vague verb), streamline, reimagine(d), magic(al) (unless the brand uses it), "in seconds" (unless measured), "save hours" (unless shown).
-**Openers:** "Introducing" / "Meet" / "We're excited to announce" as the first line; defining the category ("X is a platform that…"); a logo sting; founder journey montage; "We added AI".
+**Openers:** "Introducing" / "Meet" / "We're excited to announce" as the first line; defining the category ("X is a platform that…"); a company fact ("[Brand] sells X on Shopify"); a precondition ("To do X, you need Y"); a logo sting; founder journey montage; "We added AI".
 **Structures:** "Not X. Y." negating a claim nobody made; a rhetorical question immediately answered by itself; "Say goodbye to…"; "X, reimagined"; "The future of X is here"; "Imagine…" as filler; three-adjective stacks; tidy rhyming taglines; "all-in-one platform for modern teams".
 **Visual-copy tells:** three feature cards in a row; title over a dimmed screenshot; logo docked in a corner.
 **Competitor test:** if the line works under a competitor's logo, it's generic; rewrite with this product's specific noun, number or action.
@@ -37,10 +47,14 @@
 **UI-mechanics stakes:** pages, pagination, tabs, rows per page, toggles, dropdowns as the problem ("That's 57 pages of payouts").
 **Invisible-state captions:** a line that depends on something the viewer never saw happen ("Already set: last 90 days").
 **Vague lines:** no number, name, real UI label or concrete object ("Close the tab. Keep working").
+**Narration:** VO describing what's visible; captions that transcribe the VO.
+**Settings tours:** "You choose X or Y, on A, B or both" as a story beat. One choice, inside the story, or cut.
+**Payoff spent early:** the surprising word ("automatically", "no signup") said in setup instead of shown at the turn.
 
 ## Allowed at the end
 - One benefit tagline before the CTA, tied to the feature ("Less admin. More referrals."). Log it in the ledger as a tagline, not a measured claim, and never put a number on it.
-- The logo's one-line descriptor ("Referral & affiliate programs for Shopify.") is lockup art under the logo, not a separate caption.
+- The logo's one-line descriptor is lockup art under the logo, not a separate caption. ReferRush from #12 on: "India recommends. ReferRush pays." (also the closing VO).
+- A callback line that returns to the opening image, changed ("Aura still isn't in this chat. It doesn't need to be.").
 
 ## Truth
 - Every claim, number, label and customer name maps to a row in the claims ledger with a source.

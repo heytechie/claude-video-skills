@@ -26,3 +26,25 @@
 - Fast cuts (1.7 s) vs "slow down" (retention consultants) → fast for demo beats, longer holds for text.
 - Short (≤ 15 s guidance) vs viral long launches (45–110 s) → paid/feature = short; organic flagship = narrative, plus cutdown.
 - Polish vs "ugly wins" → clarity first; production must never upstage the product.
+
+## Added 2026-11-02 (story/virality research; full notes in `research/`)
+- Instagram: watch time, likes, sends = top three signals; sends per reach slightly stronger for
+  non-follower reach (Mosseri, Jan 2025). Skip rate (first 3 s) + retention chart (Aug 2025).
+- Shorts: replays count as views (Mar 2025); viewed-vs-swiped 70–90 % for winners (Galloway).
+- TikTok: proposition by 3 s, hook by 6 s; suspense +16 % watch time; surprise 1.7× VTR.
+- LinkedIn: 79 % muted; demos top completion/CTR; music/ambient beats monologue on CTR; named
+  expert +40 % engagement; authentic emotion +78 % (in only 7 % of ads).
+- Kantar: humour lifts expressiveness/involvement/distinctiveness, but helps brand recall only
+  when tied to the brand idea.
+- Calm explainers top out ~65K–207K views even with budgets; 0/31 trending pieces opened with
+  "[Brand] does X"; 24/31 opened on a person mid-situation.
+- Hoyos's best Shorts ~34 s; "cut 1 s off the end: 83 % → 88 % retention" (unverified).
+- Not to be cited: "sends are worth 3–5× likes", "visual hooks are 10× more effective".
+
+## Known conflicts (story research)
+- Mystery vs immediate value → clarity first (topic by 2 s), curiosity second; withhold the how.
+- Plain English (house rule) vs humour/wit → plain words, specific situations, deadpan; no puns.
+- End CTA held ≥ 2–3 s (house) vs "cut sharp after the payoff" (Hoyos) → payoff + callback, then
+  a short end card (≤ 4 s); loopable last line where possible.
+- Polish (LinkedIn motion +3 % CTR) vs lo-fi (TikTok, Mosseri) → polished motion, raw content
+  (real-feeling chat text, typos, voice notes).

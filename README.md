@@ -30,6 +30,8 @@ Use the scriptwriter first, then the director. The director refuses to animate u
 gh repo clone heytechie/claude-video-skills
 cd claude-video-skills
 
+mkdir -p ~/.claude/skills
+
 # Option A: copy
 cp -r skills/* ~/.claude/skills/
 
@@ -58,6 +60,10 @@ What happens:
    ```
 4. It shows you a short **Time | On-screen copy | What happens** table to approve.
 
+The skills are tuned for product videos, but you can also use them for other step-by-step videos. For a recipe, give Claude the dish, the exact ingredients and steps, and your own photos or clips of each step:
+
+> Write a script for a 45-second vertical recipe video: masala chai, 5 steps. Show the quantity and time on screen for each step. Use the photos in `photos/`.
+
 Reply with changes, or "approved". Claude then sets `Status: APPROVED` in `SCRIPT.md`.
 
 Tip: ask it to "verify the script 5 times" for a stricter pass. That adds a code fact-check, a story review and a consistency check.
@@ -79,7 +85,7 @@ The director then works through these stages:
    ```bash
    bash ~/.claude/skills/motion-director/scripts/qa.sh renders/film.mp4
    ```
-   This produces contact sheets, freeze and black-frame detection, specs and loudness. Claude fixes what it finds.
+   This produces contact sheets, freeze and black-frame detection, specs and loudness. `scripts/flashscan.py` also finds one-frame flashes in 60 fps renders. Claude fixes what they find.
 7. **Learn:** new mistakes and fixes are appended to `skills/motion-director/references/lessons.md`.
 
 Ask for changes in plain words ("the voice is too fast", "the ring around the code is too wide", "no surnames"). Claude re-renders.
@@ -88,15 +94,16 @@ Ask for changes in plain words ("the voice is too fast", "the ring around the co
 
 ## 3. Voiceover
 
-The voice is generated with text-to-speech. The `media-use` skill from HyperFrames handles the providers:
+Claude Code writes the script and the animation code; the graphics, sound mix and video are then rendered on your own computer with no paid video API. The voice is the one part where you choose between local and online:
 
-| Provider | Quality | Setup |
-|---|---|---|
-| **HeyGen** (e.g. voice "Tushar - Relaxed & Friendly") | Best, most human | Sign in to HeyGen when prompted. The free plan is 10 min/month. |
-| **Gemini TTS** (voice **Achird**) | Very good | Free API key from <https://aistudio.google.com/apikey>. Put the key in `~/.config/gemini-tts.env`, one key per line. The free tier allows 10 requests/day and 3/min per key. |
-| Kokoro (local) | Robotic, don't use for final videos | none |
+| Option | Runs where | Quality | Setup |
+|---|---|---|---|
+| **Your own recording** | Your computer | Most human | Record each section on your phone, put the files in the project folder, and ask Claude to time the video to them. Claude transcribes them locally with Whisper. |
+| **Kokoro** | Your computer, no account | Robotic; fine for drafts | `pip install kokoro-onnx soundfile` (Python 3.10+). It downloads about 340 MB on first use. |
+| **Gemini TTS** (voice **Achird**) | Google's API | Very good | Free API key from <https://aistudio.google.com/apikey>, set as the environment variable `GEMINI_API_KEY`. The free tier has a small daily request limit. |
+| **HeyGen** (e.g. "Tushar - Relaxed & Friendly") | HeyGen's API | Very good | `npx hyperframes auth login`. The free plan is 10 min/month. |
 
-To keep within the Gemini free limits, ask Claude to record **one section per request** and cut it into lines at the pauses. Spend at most 1–2 requests on voice samples.
+Tell Claude which one you want. With Gemini, ask it to record **one section per request** and cut that into lines at the pauses, and spend at most 1–2 requests on voice samples. Never paste an API key into a file you commit.
 
 Sound effects are UI clicks, ticks and pops ducked under the voice. There are no whooshes or music unless you ask.
 
@@ -124,6 +131,7 @@ The live copies Claude uses are in `~/.claude/skills/`. After a film adds new le
 ```bash
 cd ~/Projects/claude-video-skills
 cp -r ~/.claude/skills/motion-director ~/.claude/skills/video-scriptwriter skills/
+git diff   # check for client names, personal details and keys before committing
 git add -A && git commit -m "Update skills with lessons from <film>" && git push
 ```
 
@@ -135,10 +143,11 @@ git add -A && git commit -m "Update skills with lessons from <film>" && git push
 skills/
   video-scriptwriter/
     SKILL.md                  # process, non-negotiables, failure modes
-    references/               # hook library, structures, copy rules, platforms, script template
+    references/               # story engine, hook library, structures, copy rules, case studies, review checklist, script template, research
     scripts/lint_script.py    # SCRIPT.md linter (pace, hook timing, format)
   motion-director/
     SKILL.md                  # pipeline, timing numbers, motion rules, look, sound
     references/               # brief/spec templates, motion rules, sound, review, lessons, engines
     scripts/qa.sh             # render QA report
+    scripts/flashscan.py      # finds one-frame flashes
 ```
